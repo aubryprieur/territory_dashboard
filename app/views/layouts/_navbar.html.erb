@@ -20,14 +20,9 @@
 <nav class="bg-white border-b border-gray-200" data-controller="navbar">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-16 gap-4">
-      <a href="<%= root_path %>" class="flex items-center gap-2.5 no-underline">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-5 3 3 5-7"></path></svg>
-        </span>
-        <span class="flex flex-col leading-tight">
-          <span class="text-base font-bold text-gray-900">Territory Dashboard</span>
-          <span class="text-xs text-gray-500">Observatoire social de territoire</span>
-        </span>
+      <a href="<%= root_path %>" class="flex items-center gap-3 no-underline" aria-label="Copas data — Observatoire social de territoire, accueil">
+        <%= image_tag "copas-data.webp", alt: "Copas data", width: 1262, height: 541, class: "h-10 w-auto" %>
+        <span class="hidden sm:block border-l border-gray-200 pl-3 text-xs leading-tight text-gray-500">Observatoire social<br>de territoire</span>
       </a>
 
       <!-- Menu écran large -->
