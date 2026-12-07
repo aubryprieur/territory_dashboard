@@ -57,7 +57,7 @@ Rails.application.configure do
   config.action_mailer.perform_deliveries = true
 
   # Adresse publique de l'app, utilisée dans les liens des emails.
-  config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "observatoire-social.osc-fr1.scalingo.io"), protocol: "https" }
+  config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "data.copas.coop"), protocol: "https" }
 
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
