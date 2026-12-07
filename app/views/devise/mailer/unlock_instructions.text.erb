@@ -1,0 +1,7 @@
+Votre compte est verrouillé
+
+Bonjour,
+
+Votre compte <%= @resource.email %> a été verrouillé après plusieurs tentatives de connexion infructueuses.
+
+Déverrouiller mon compte : <%= unlock_url(@resource, unlock_token: @token) %>

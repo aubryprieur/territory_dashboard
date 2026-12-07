@@ -1,0 +1,11 @@
+Changement d'adresse e-mail
+
+Bonjour,
+
+<% if @resource.try(:unconfirmed_email?) -%>
+L'adresse e-mail de votre compte sur l'Observatoire social de territoire est en cours de remplacement par <%= @resource.unconfirmed_email %>.
+<% else -%>
+L'adresse e-mail de votre compte sur l'Observatoire social de territoire a été remplacée par <%= @resource.email %>.
+<% end -%>
+
+Si vous n'êtes pas à l'origine de ce changement, contactez-nous sans attendre à l'adresse ci-dessous.

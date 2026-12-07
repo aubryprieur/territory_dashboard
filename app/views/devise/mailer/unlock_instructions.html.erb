@@ -1,7 +1,9 @@
-<p>Hello <%= @resource.email %>!</p>
-
-<p>Your account has been locked due to an excessive number of unsuccessful sign in attempts.</p>
-
-<p>Click the link below to unlock your account:</p>
-
-<p><%= link_to 'Unlock my account', unlock_url(@resource, unlock_token: @token) %></p>
+<h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;font-weight:700;color:#0f172a">Votre compte est verrouillé</h1>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#374151">Bonjour,</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#374151">Votre compte <strong style="color:#111827"><%= @resource.email %></strong> a été verrouillé après plusieurs tentatives de connexion infructueuses.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px">
+  <tr>
+    <td><a href="<%= unlock_url(@resource, unlock_token: @token) %>" style="display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 24px;border-radius:8px">Déverrouiller mon compte</a></td>
+  </tr>
+</table>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;margin-bottom:14px">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br><a href="<%= unlock_url(@resource, unlock_token: @token) %>" style="color:#4338ca;word-break:break-all"><%= unlock_url(@resource, unlock_token: @token) %></a></p>
