@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
-    <title>Copas data · Observatoire social de territoire</title>
+    <title><%= seo_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%# Référencement et aperçus de partage : voir SeoHelper (noindex sauf pages déclarées avec `seo`) %>
+    <%= seo_meta_tags %>
     <%= render "layouts/favicon" %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>

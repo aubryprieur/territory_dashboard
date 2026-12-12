@@ -52,6 +52,9 @@ Rails.application.routes.draw do
   get 'sources-des-donnees', to: 'legal_pages#sources', as: :sources_donnees
   get 'accessibilite', to: 'legal_pages#accessibilite', as: :accessibilite
 
+  # Plan du site pour les moteurs de recherche (déclaré dans public/robots.txt)
+  get 'sitemap.xml', to: 'sitemaps#show', as: :sitemap, defaults: { format: :xml }
+
   # Route pour la page de compte suspendu
   get 'suspended_account', to: 'suspended_accounts#show'
 
