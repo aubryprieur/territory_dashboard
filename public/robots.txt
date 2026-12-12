@@ -1,5 +1,5 @@
-# Référencement : seules les pages publiques sont proposées aux moteurs de recherche.
-# Les pages réservées aux comptes (tableaux de bord, administration, enquêtes) n'ont pas à être explorées.
+# Referencement : seules les pages publiques sont proposees aux moteurs de recherche.
+# Les pages reservees aux comptes (tableaux de bord, administration, enquetes) n'ont pas a etre explorees.
 # See https://www.robotstxt.org/robotstxt.html
 
 User-agent: *
