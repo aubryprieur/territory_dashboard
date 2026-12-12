@@ -1,8 +1,9 @@
 <%#
   Page d'accueil publique : l'observatoire social de territoire (chiffres de l'outil, avant / après, fonctionnalités,
   thématiques, publics, tarif sur demande). Les enquêtes sont mises de côté.
-  Captures (app/assets/images/accueil/) : apercu_carte.jpg (haut de page), apercu_indicateur.jpg (« Avec l'outil »),
-  apercu_carte_tableau.jpg (carte et classement des quartiers).
+  Captures (app/assets/images/accueil/) : apercu_carte.jpg (haut de page) ; carrousel « Avec l'outil » :
+  apercu_indicateur.jpg, carrousel_situation_15_64.jpg, carrousel_carte_emploi_iris.jpg, carrousel_couverture_accueil.jpg ;
+  apercu_carte_commune.jpg (carte par IRIS, Toulouse) et apercu_carte_epci.jpg (carte par commune, CU d'Arras).
 %>
 <% content_for :full_width, true %>
 <%
@@ -10,10 +11,16 @@
   features = [
     ["Organisé en questions", "Chaque thématique se lit comme un chapitre de diagnostic : quelles familles vivent ici ? qui vit seul ? les habitants accèdent-ils à leurs droits ?"],
     ["Comparé à 5 échelles", "Chaque indicateur est situé par rapport à l'intercommunalité, au département, à la région et à la France, avec son évolution."],
-    ["Cartographié par quartier", "Les cartes par IRIS révèlent les écarts entre quartiers que la moyenne communale masque."],
-    ["Synthèse des enjeux", "Le rang du territoire parmi les communes de même densité situe l'intensité de chaque enjeu."],
+    ["Cartographié par quartier ou par commune", "Pour une commune, les cartes par quartier (IRIS) révèlent les écarts que la moyenne communale masque ; pour un EPCI, les cartes par commune font ressortir les écarts entre communes membres."],
+    ["Synthèse des enjeux", "Le rang de la commune situe l'intensité de chaque enjeu, avec la comparaison de votre choix : parmi les communes de même densité, parmi les communes de son intercommunalité ou parmi l'ensemble des communes de France."],
     ["Définition, intérêt, source", "Chaque indicateur est défini, commenté pour l'analyse sociale et sourcé avec son millésime."],
     ["Export image et Excel", "Chaque graphique et chaque carte s'enregistre en image, avec son titre, sa légende et sa source ; les données de chaque bloc se téléchargent en Excel. Prêts pour vos rapports et présentations."]
+  ]
+  carousel = [
+    ["accueil/apercu_indicateur.jpg", "Bloc indicateur « Familles monoparentales » à Lille : chiffre clé et comparaison avec la métropole, le département, la région et la France"],
+    ["accueil/carrousel_situation_15_64.jpg", "Graphique de la situation des 15-64 ans à Lens comparée à l'agglomération, au département, à la région et à la France"],
+    ["accueil/carrousel_carte_emploi_iris.jpg", "Carte du taux d'emploi des 15-64 ans par quartier (IRIS) à Lens"],
+    ["accueil/carrousel_couverture_accueil.jpg", "Bloc indicateur « Taux de couverture global » de l'accueil du jeune enfant à Toulouse, avec son évolution depuis 2017"]
   ]
   themes = ["Population", "Ménages", "Familles", "Logement", "Petite enfance", "Enfance et jeunesse", "Scolarité", "Diplômes et formation", "Emploi", "Tissu économique", "Revenus et pauvreté", "Immigrés et étrangers", "Accès aux droits", "Santé", "Seniors", "Handicap", "Équipements et services", "Vie locale", "Délinquance"]
 %>
@@ -47,7 +54,8 @@
       <div><p style="margin: 0; font-size: 40px; font-weight: 700; color: #4338ca">160+</p><p style="margin: 4px 0 0; color: #374151">indicateurs définis, sourcés et commentés</p></div>
       <div><p style="margin: 0; font-size: 40px; font-weight: 700; color: #4338ca">19</p><p style="margin: 4px 0 0; color: #374151">thématiques, organisées en questions</p></div>
       <div><p style="margin: 0; font-size: 40px; font-weight: 700; color: #4338ca">5</p><p style="margin: 4px 0 0; color: #374151">échelles comparées : commune, EPCI, département, région, France</p></div>
-      <div><p style="margin: 0; font-size: 40px; font-weight: 700; color: #4338ca">60+</p><p style="margin: 4px 0 0; color: #374151">indicateurs cartographiés par quartier (IRIS)</p></div>
+      <div><p style="margin: 0; font-size: 40px; font-weight: 700; color: #4338ca">60+</p><p style="margin: 4px 0 0; color: #374151">indicateurs cartographiés par quartier (IRIS) pour les communes</p></div>
+      <div><p style="margin: 0; font-size: 40px; font-weight: 700; color: #4338ca">150+</p><p style="margin: 4px 0 0; color: #374151">cartes par commune membre pour les intercommunalités</p></div>
     </div>
   </section>
 
@@ -81,7 +89,21 @@
 
         <div style="flex: 1 1 420px; min-width: 0; border: 1px solid #c7d2fe; border-radius: 14px; padding: 24px; background: #eef2ff">
           <p style="margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #3730a3">Avec l'outil</p>
-          <%= image_tag "accueil/apercu_indicateur.jpg", alt: "Bloc indicateur « Familles monoparentales » à Lille : chiffre clé et comparaison avec la métropole, le département, la région et la France", style: "width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #e0e7ff; background: #ffffff" %>
+          <%# Carrousel : graphiques et cartes extraits du tableau de bord (défilement automatique, pause au survol) %>
+          <div data-controller="carousel" data-carousel-interval-value="5000" data-action="mouseenter->carousel#stop mouseleave->carousel#start focusin->carousel#stop focusout->carousel#start" role="region" aria-roledescription="carrousel" aria-label="Exemples de graphiques et de cartes du tableau de bord">
+            <div style="position: relative; aspect-ratio: 4 / 3; border-radius: 10px; border: 1px solid #e0e7ff; background: #ffffff; overflow: hidden">
+              <% carousel.each_with_index do |(src, alt), i| %>
+                <div data-carousel-target="slide" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px; transition: opacity 0.7s ease; opacity: <%= i.zero? ? 1 : 0 %>">
+                  <%= image_tag src, alt: alt, loading: (i.zero? ? "eager" : "lazy"), style: "max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; object-fit: contain" %>
+                </div>
+              <% end %>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 6px; margin-top: 12px">
+              <% carousel.each_with_index do |(_, alt), i| %>
+                <button type="button" data-carousel-target="dot" data-action="carousel#go" data-index="<%= i %>" aria-label="Afficher l'image <%= i + 1 %> sur <%= carousel.size %>" style="width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: #c7d2fe; cursor: pointer; transition: width 0.3s ease, background 0.3s ease"></button>
+              <% end %>
+            </div>
+          </div>
           <ul style="margin: 20px 0 0; padding-left: 18px; color: #312e81; font-size: 15px; line-height: 1.7">
             <li>Les indicateurs à jour, comparés aux autres échelles</li>
             <li>Graphiques, tableaux et cartes déjà mis en forme</li>
@@ -92,21 +114,34 @@
     </div>
   </section>
 
-  <!-- Aperçu : carte par quartier et classement des IRIS -->
+  <!-- Aperçu : cartes par quartier (commune) et par commune (EPCI) -->
   <section style="background: #ffffff">
     <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 80px">
-      <h2 style="margin: 0; font-size: 28px; font-weight: 700; color: #0f172a">Chaque indicateur, quartier par quartier</h2>
-      <p style="margin: 10px 0 24px; font-size: 17px; line-height: 1.55; color: #374151; max-width: 760px">La carte situe chaque quartier par rapport à la commune ; le tableau fait ressortir ceux où l'enjeu est le plus et le moins marqué, avec leur évolution.</p>
-      <%# Capture présentée dans une fenêtre de navigateur, à la largeur du texte %>
-      <div style="border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 12px 32px rgba(15,23,42,0.08)">
-        <div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #eef2f7; background: #f8fafc">
-          <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
-          <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
-          <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
-          <span style="margin-left: 10px; font-size: 12px; color: #6b7280">Tableau de bord · Lille · Familles</span>
+      <h2 style="margin: 0; font-size: 28px; font-weight: 700; color: #0f172a">Chaque indicateur, quartier par quartier ou commune par commune</h2>
+      <p style="margin: 10px 0 24px; font-size: 17px; line-height: 1.55; color: #374151; max-width: 760px">Pour une commune, la carte situe chaque quartier (IRIS) par rapport à l'ensemble de la commune. Pour une intercommunalité, elle situe chaque commune membre par rapport à l'EPCI. Les écarts que la moyenne masque apparaissent d'un coup d'œil.</p>
+      <%# Deux captures présentées dans des fenêtres de navigateur : une commune, un EPCI %>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+        <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 12px 32px rgba(15,23,42,0.08)">
+          <div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #eef2f7; background: #f8fafc">
+            <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
+            <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
+            <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
+            <span style="margin-left: 10px; font-size: 12px; color: #6b7280">Tableau de bord · Toulouse · Petite enfance</span>
+          </div>
+          <div style="padding: 16px">
+            <%= image_tag "accueil/apercu_carte_commune.jpg", alt: "Carte de la part des enfants de moins de 2 ans par quartier (IRIS) à Toulouse", loading: "lazy", style: "width: 100%; height: auto; display: block" %>
+          </div>
         </div>
-        <div style="padding: 24px 16px">
-          <%= image_tag "accueil/apercu_carte_tableau.jpg", alt: "Carte de la part des familles monoparentales par quartier à Lille, avec le tableau des quartiers les plus et les moins concernés", style: "width: 100%; max-width: 880px; height: auto; display: block; margin: 0 auto" %>
+        <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 12px 32px rgba(15,23,42,0.08)">
+          <div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #eef2f7; background: #f8fafc">
+            <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
+            <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
+            <span style="width: 10px; height: 10px; border-radius: 99px; background: #e2e8f0"></span>
+            <span style="margin-left: 10px; font-size: 12px; color: #6b7280">Tableau de bord · Communauté urbaine d'Arras · Familles</span>
+          </div>
+          <div style="padding: 16px">
+            <%= image_tag "accueil/apercu_carte_epci.jpg", alt: "Carte de la part des couples avec enfants par commune dans la Communauté urbaine d'Arras", loading: "lazy", style: "width: 100%; height: auto; display: block" %>
+          </div>
         </div>
       </div>
     </div>
@@ -153,7 +188,7 @@
         </div>
         <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 26px">
           <h3 style="margin: 0; font-size: 20px; font-weight: 600; color: #111827">Chargés de mission</h3>
-          <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4b5563">Documenter un contrat de ville, une convention territoriale globale avec la CAF, un projet éducatif ou un schéma petite enfance : chiffres, cartes par quartier et sources citables en quelques clics.</p>
+          <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4b5563">Réaliser le diagnostic social d'une intercommunalité, d'une commune ou d'un quartier, documenter une convention territoriale globale avec la CAF, un projet éducatif ou un schéma petite enfance : chiffres, cartes et sources citables en quelques clics.</p>
         </div>
         <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 26px">
           <h3 style="margin: 0; font-size: 20px; font-weight: 600; color: #111827">Intercommunalités</h3>
