@@ -1,1 +1,18 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# Référencement : seules les pages publiques sont proposées aux moteurs de recherche.
+# Les pages réservées aux comptes (tableaux de bord, administration, enquêtes) n'ont pas à être explorées.
+# See https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Disallow: /users/
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /epci_dashboard
+Disallow: /home_dashboard
+Disallow: /user_surveys
+Disallow: /survey/
+Disallow: /surveys/
+Disallow: /territories/
+Disallow: /epcis/
+Disallow: /suspended_account
+
+Sitemap: https://data.copas.coop/sitemap.xml
