@@ -2,7 +2,7 @@
   Page d'accueil publique : l'observatoire social de territoire (chiffres de l'outil, avant / après, fonctionnalités,
   thématiques, publics, tarif sur demande). Les enquêtes sont mises de côté.
   Captures (app/assets/images/accueil/) : apercu_carte.jpg (haut de page) ; carrousel « Avec l'outil » :
-  apercu_indicateur.jpg, carrousel_situation_15_64.jpg, carrousel_carte_emploi_iris.jpg, carrousel_couverture_accueil.jpg ;
+  carrousel_carte_emploi_iris.jpg, carrousel_situation_15_64.jpg, carrousel_couverture_accueil.jpg, apercu_indicateur.jpg ;
   apercu_carte_commune.jpg (carte par IRIS, Toulouse) et apercu_carte_epci.jpg (carte par commune, CU d'Arras).
 %>
 <% content_for :full_width, true %>
@@ -18,10 +18,10 @@
     ["Export image et Excel", "Chaque graphique et chaque carte s'enregistre en image, avec son titre, sa légende et sa source ; les données de chaque bloc se téléchargent en Excel. Prêts pour vos rapports et présentations."]
   ]
   carousel = [
-    ["accueil/apercu_indicateur.jpg", "Bloc indicateur « Familles monoparentales » à Lille : chiffre clé et comparaison avec la métropole, le département, la région et la France"],
-    ["accueil/carrousel_situation_15_64.jpg", "Graphique de la situation des 15-64 ans à Lens comparée à l'agglomération, au département, à la région et à la France"],
     ["accueil/carrousel_carte_emploi_iris.jpg", "Carte du taux d'emploi des 15-64 ans par quartier (IRIS) à Lens"],
-    ["accueil/carrousel_couverture_accueil.jpg", "Bloc indicateur « Taux de couverture global » de l'accueil du jeune enfant à Toulouse, avec son évolution depuis 2017"]
+    ["accueil/carrousel_situation_15_64.jpg", "Graphique de la situation des 15-64 ans à Lens comparée à l'agglomération, au département, à la région et à la France"],
+    ["accueil/carrousel_couverture_accueil.jpg", "Bloc indicateur « Taux de couverture global » de l'accueil du jeune enfant à Toulouse, avec son évolution depuis 2017"],
+    ["accueil/apercu_indicateur.jpg", "Bloc indicateur « Familles monoparentales » à Lille : chiffre clé et comparaison avec la métropole, le département, la région et la France"]
   ]
   themes = ["Population", "Ménages", "Familles", "Logement", "Petite enfance", "Enfance et jeunesse", "Scolarité", "Diplômes et formation", "Emploi", "Tissu économique", "Revenus et pauvreté", "Immigrés et étrangers", "Accès aux droits", "Santé", "Seniors", "Handicap", "Équipements et services", "Vie locale", "Délinquance"]
 %>
@@ -91,7 +91,7 @@
         <div style="flex: 1 1 420px; min-width: 0; border: 1px solid #c7d2fe; border-radius: 14px; padding: 24px; background: #eef2ff">
           <p style="margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #3730a3">Avec l'outil</p>
           <%# Carrousel : graphiques et cartes extraits du tableau de bord (défilement automatique, pause au survol) %>
-          <div data-controller="carousel" data-carousel-interval-value="5000" data-action="mouseenter->carousel#stop mouseleave->carousel#start focusin->carousel#stop focusout->carousel#start" role="region" aria-roledescription="carrousel" aria-label="Exemples de graphiques et de cartes du tableau de bord">
+          <div data-controller="carousel" data-carousel-interval-value="4000" data-action="mouseenter->carousel#stop mouseleave->carousel#start focusin->carousel#stop focusout->carousel#start" role="region" aria-roledescription="carrousel" aria-label="Exemples de graphiques et de cartes du tableau de bord">
             <div style="position: relative; aspect-ratio: 4 / 3; border-radius: 10px; border: 1px solid #e0e7ff; background: #ffffff; overflow: hidden">
               <% carousel.each_with_index do |(src, alt), i| %>
                 <div data-carousel-target="slide" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px; transition: opacity 0.7s ease; opacity: <%= i.zero? ? 1 : 0 %>">
