@@ -11,15 +11,19 @@
   }, france_name: "France (hors Mayotte)")
   years = all_territories.flat_map { |t| (t[:data]["available_years"] || []).map(&:to_s) }.uniq.sort
   latest = years.last
-  comparison = years.reverse.find { |y| y.to_i <= latest.to_i - 5 } || years.first
   commune = all_territories.find { |t| t[:main] }
   commune_detailed = commune && territory_value(commune, latest, "detailed")
   # Dernière année détaillée d'une commune que la Cnaf ne publie plus (ex. Pierrefitte-sur-Seine, 2023)
   last_detailed_year = commune && !commune_detailed && years.reverse.find { |y| territory_value(commune, y, "detailed") }
-  # Saint-Denis (93066) : la Cnaf y compte Pierrefitte-sur-Seine à partir de 2024 (fusion), pas avant
-  perimeter_break = commune && commune[:data].dig("territory", "code") == "93066" && latest.to_i >= 2024 && comparison.to_i < 2024
   # Territoire de référence : la commune si la Cnaf la détaille, sinon l'EPCI (la commune passe en fin de liste)
   focus = commune_detailed ? commune : (all_territories.find { |t| t[:key] == :epci } || all_territories.first)
+  # Comparaison : au moins 5 ans d'écart, sinon première année détaillée du territoire de référence
+  # (ex. Métropole de Lille : 2020, son code actuel n'a pas de données avant)
+  focus_years = focus ? years.select { |y| y != latest && territory_value(focus, y, "detailed") } : []
+  focus_years = years if focus_years.empty?
+  comparison = focus_years.reverse.find { |y| y.to_i <= latest.to_i - 5 } || focus_years.first
+  # Saint-Denis (93066) : la Cnaf y compte Pierrefitte-sur-Seine à partir de 2024 (fusion), pas avant
+  perimeter_break = commune && commune[:data].dig("territory", "code") == "93066" && latest.to_i >= 2024 && comparison.to_i < 2024
   territories = commune_detailed || focus.nil? ? all_territories :
     [focus.merge(main: true)] + all_territories.reject { |t| t[:main] || t[:key] == focus[:key] } +
     (commune && commune[:key] != focus[:key] ? [commune.merge(main: false)] : [])
@@ -66,7 +70,7 @@
       <div class="bg-cyan-50 p-4 rounded-lg">
         <h3 class="text-sm font-medium text-cyan-800 mb-1">Taux de couverture global</h3>
         <p class="text-2xl font-bold text-cyan-800"><%= fmt_pct(fv.("rate_global")) %></p>
-        <p class="text-xs text-cyan-700">places pour 100 enfants de moins de 3 ans · <%= fmt_trend(fv.("rate_global", comparison), fv.("rate_global")) %> depuis <%= comparison %></p>
+        <p class="text-xs text-cyan-700">places pour 100 enfants de moins de 3 ans <% if fv.("rate_global", comparison) %>· <%= fmt_trend(fv.("rate_global", comparison), fv.("rate_global")) %> depuis <%= comparison %><% end %></p>
       </div>
       <div class="bg-indigo-50 p-4 rounded-lg">
         <h3 class="text-sm font-medium text-indigo-800 mb-1">Places d'accueil</h3>
@@ -80,7 +84,7 @@
         <div class="bg-<%= theme %>-50 p-4 rounded-lg">
           <h3 class="text-sm font-medium text-<%= theme %>-800 mb-1"><%= label %></h3>
           <p class="text-2xl font-bold text-<%= theme %>-900"><%= fmt_pct(fv.(key)) %></p>
-          <p class="text-xs text-<%= theme %>-700">taux de couverture · <%= fmt_trend(fv.(key, comparison), fv.(key)) %> depuis <%= comparison %></p>
+          <p class="text-xs text-<%= theme %>-700">taux de couverture <% if fv.(key, comparison) %>· <%= fmt_trend(fv.(key, comparison), fv.(key)) %> depuis <%= comparison %><% end %></p>
         </div>
       <% end %>
     </div>

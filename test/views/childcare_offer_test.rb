@@ -71,6 +71,21 @@ class ChildcareOfferTest < ActionView::TestCase
     assert_no_match(/Pierrefitte/, html)
   end
 
+  test "territoire sans donnée 2019 : comparaison à sa première année disponible" do
+    html = render_offer(commune: offer("59350", (2020..2024).to_a)) # ex. Métropole de Lille, code créé en 2020
+    assert_includes html, "+40 places"
+    assert_includes html, "depuis 2020"
+    assert_includes html, "2020→2024"
+    assert_no_match(/depuis 2019/, html)
+  end
+
+  test "commune détaillée depuis 2024 seulement : pas de « depuis » sans évolution" do
+    html = render_offer(commune: offer("59350", [2024]))
+    synthese = html[/<!-- Synthèse -->.*<!-- 1\. Taux/]
+    assert_includes synthese, "places pour 100 enfants de moins de 3 ans"
+    assert_no_match(/depuis/, synthese)
+  end
+
   test "données indisponibles : message, sans erreur" do
     view.assign(territory_name: "Commune test")
     render partial: "dashboard/childcare_offer"
