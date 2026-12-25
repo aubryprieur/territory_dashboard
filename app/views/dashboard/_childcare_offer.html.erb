@@ -1,5 +1,5 @@
 <%#
-  Onglet Garde d'enfants — offre d'accueil du jeune enfant (Cnaf, data.caf.fr, 2017 à 2023).
+  Onglet Garde d'enfants — offre d'accueil du jeune enfant (Cnaf, data.caf.fr, 2017 à 2024).
   Places et taux de couverture (places pour 100 enfants de moins de 3 ans) par mode d'accueil,
   pour la commune (si la Cnaf la publie en détail), l'EPCI, le département, la région et la France
   entière hors Mayotte (API /childcare-offer/*).
@@ -14,13 +14,17 @@
   comparison = years.reverse.find { |y| y.to_i <= latest.to_i - 5 } || years.first
   commune = all_territories.find { |t| t[:main] }
   commune_detailed = commune && territory_value(commune, latest, "detailed")
+  # Dernière année détaillée d'une commune que la Cnaf ne publie plus (ex. Pierrefitte-sur-Seine, 2023)
+  last_detailed_year = commune && !commune_detailed && years.reverse.find { |y| territory_value(commune, y, "detailed") }
+  # Saint-Denis (93066) : la Cnaf y compte Pierrefitte-sur-Seine à partir de 2024 (fusion), pas avant
+  perimeter_break = commune && commune[:data].dig("territory", "code") == "93066" && latest.to_i >= 2024 && comparison.to_i < 2024
   # Territoire de référence : la commune si la Cnaf la détaille, sinon l'EPCI (la commune passe en fin de liste)
   focus = commune_detailed ? commune : (all_territories.find { |t| t[:key] == :epci } || all_territories.first)
-  territories = commune_detailed ? all_territories :
+  territories = commune_detailed || focus.nil? ? all_territories :
     [focus.merge(main: true)] + all_territories.reject { |t| t[:main] || t[:key] == focus[:key] } +
     (commune && commune[:key] != focus[:key] ? [commune.merge(main: false)] : [])
   detailed = territories.select { |t| territory_value(t, latest, "detailed") }
-  # Tableaux : année de comparaison + 3 dernières années (le graphique garde 2017-2023)
+  # Tableaux : année de comparaison + 3 dernières années (le graphique garde toutes les années)
   table_years = ([comparison] + years.last(3)).uniq.sort
   common = { territories: territories, years: years, latest: latest, comparison: comparison, table_years: table_years }
   fv = ->(key, year = latest) { focus && territory_value(focus, year, key) }
@@ -38,11 +42,22 @@
       <div class="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
         La Cnaf ne publie le détail des places que pour environ 1 000 communes (les plus peuplées).
         <% if commune && (last_rate_year = (commune[:data]["available_years"] || []).max) %>
-          Pour <strong><%= commune[:name] %></strong>, seul le taux de couverture global est disponible :
+          <% if last_detailed_year %>
+            Pour <strong><%= commune[:name] %></strong>, elle ne le publie plus après <%= last_detailed_year %>. Dernier taux de couverture global connu :
+          <% else %>
+            Pour <strong><%= commune[:name] %></strong>, seul le taux de couverture global est disponible :
+          <% end %>
           <strong><%= fmt_pct(territory_value(commune, last_rate_year, "rate_global")) %></strong> en <%= last_rate_year %>
           (<%= display_territory_name(focus[:name]) %> : <%= fmt_pct(territory_value(focus, last_rate_year, "rate_global")) %>).
         <% end %>
         Les données détaillées ci-dessous portent sur <strong><%= display_territory_name(focus[:name]) %></strong>.
+      </div>
+    <% end %>
+
+    <% if perimeter_break %>
+      <div class="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        À partir de 2024, les données de Saint-Denis incluent Pierrefitte-sur-Seine (fusion des deux communes).
+        Les évolutions avec les années antérieures ne sont donc pas à périmètre constant.
       </div>
     <% end %>
 

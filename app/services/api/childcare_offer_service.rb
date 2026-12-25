@@ -1,4 +1,4 @@
-# Accueil du jeune enfant (Cnaf, data.caf.fr, 2017-2023) : places et taux de couverture par mode
+# Accueil du jeune enfant (Cnaf, data.caf.fr, 2017-2024) : places et taux de couverture par mode
 # — API /childcare-offer/*
 module Api
   class ChildcareOfferService

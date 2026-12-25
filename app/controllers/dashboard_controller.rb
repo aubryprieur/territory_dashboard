@@ -280,7 +280,7 @@ class DashboardController < ApplicationController
   end
 
   def load_childcare
-    # Onglet Garde d'enfants : offre d'accueil du jeune enfant (Cnaf 2017-2023, API /childcare-offer/*).
+    # Onglet Garde d'enfants : offre d'accueil du jeune enfant (Cnaf 2017-2024, API /childcare-offer/*).
     # La projection du taux de couverture en 2035 est retirée pour l'instant
     # (calculate_childcare_coverage_projection_2035 est conservée pour une prochaine version).
     load_childcare_offer_comparison
