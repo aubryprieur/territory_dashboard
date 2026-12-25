@@ -255,7 +255,7 @@ module DashboardCache
 
   def cached_childcare_offer_data(level, code = nil)
     return nil if level != :france && code.blank?
-    cache_key = cache_key_for_territory(code || "FE", "childcare_offer_#{level}")
+    cache_key = cache_key_for_territory(code || "FE", "childcare_offer_v2_#{level}") # v2 : millésime 2024
     cached_api_call(cache_key, expires_in: 12.hours) do
       level == :france ? Api::ChildcareOfferService.get_france : Api::ChildcareOfferService.public_send("get_#{level}", code)
     end
@@ -597,11 +597,14 @@ module DashboardCache
     "municipal_elections_data" => "municipal-elections", "equipment_data" => "equipment"
   }.freeze
 
+  # Version de la clé de cache par jeu de données : à augmenter après l'import d'un nouveau millésime dans l'API
+  EPCI_COMMUNE_DATASET_VERSIONS = Hash.new("v1").merge("childcare-offer" => "v2").freeze
+
   def cached_epci_communes(data_key)
     dataset = EPCI_COMMUNE_DATASETS[data_key.to_s]
     return nil unless @epci_mode && @epci_code.present? && dataset
     @epci_communes_cache ||= {}
-    @epci_communes_cache[dataset] ||= cached_api_call("epci:#{@epci_code}:communes:#{dataset}:v1", expires_in: 24.hours) do
+    @epci_communes_cache[dataset] ||= cached_api_call("epci:#{@epci_code}:communes:#{dataset}:#{EPCI_COMMUNE_DATASET_VERSIONS[dataset]}", expires_in: 24.hours) do
       Api::EpciCommunesDatasetService.get(@epci_code, dataset)
     end
   end
